@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Learning App</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f2f5f9;
+            /* Flexbox for vertical centering on mobile screens */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .app {
+            width: 90%;
+            max-width: 400px;
+            padding: 20px;
+            text-align: center;
+            background-color: #ffffff; /* Added container bg */
+            border-radius: 20px; /* Softer edges */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); /* Softer shadow */
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .card {
+            background-color: #eaf2f8; /* Slight contrast for the card */
+            padding: 40px 20px;
+            margin: 20px 0;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        /* Add a little interaction effect */
+        .card:active {
+            transform: scale(0.98);
+        }
+
+        #word {
+            font-size: 32px;
+            font-weight: 800;
+            color: #2980b9;
+            margin: 0;
+        }
+
+        #meaning {
+            font-size: 18px;
+            color: #555;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            background-color: #2980b9;
+            color: white;
+            cursor: pointer;
+            width: 100%; /* Full width button for mobile ease */
+            box-shadow: 0 4px 10px rgba(41, 128, 185, 0.3);
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: #2471a3;
+        }
+
+        button:active {
+            background-color: #1f6391;
+            transform: translateY(2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app">
+        <h1>📘 English Learning</h1>
+
+        <div class="card">
+            <p id="word">Hello</p>
+            <p id="meaning">A greeting</p>
+        </div>
+
+        <button onclick="nextWord()">Next Word</button>
+    </div>
+
+    <script>
+        const words = [
+            { word: "Hello", meaning: "A greeting" },
+            { word: "Book", meaning: "Something you read" },
+            { word: "Happy", meaning: "Feeling good" },
+            { word: "Learn", meaning: "To get knowledge" },
+            { word: "Friend", meaning: "Someone you like and trust" },
+            { word: "Sky", meaning: "The space above the earth" },
+            { word: "Run", meaning: "Move faster than walking" }
+        ];
+
+        let index = 0;
+
+        function nextWord() {
+            // Add a small fade effect logic simply by changing text
+            const wordEl = document.getElementById("word");
+            const meaningEl = document.getElementById("meaning");
+            
+            index++;
+            if (index >= words.length) {
+                index = 0;
+            }
+
+            wordEl.innerText = words[index].word;
+            meaningEl.innerText = words[index].meaning;
+        }
+    </script>
+</body>
+</html>
+
